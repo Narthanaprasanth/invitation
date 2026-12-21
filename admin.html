@@ -282,9 +282,13 @@
         <div class="card-header">
           <div>
             <h2 class="card-title">Guest Wishes</h2>
-            <p class="card-desc">Manage blessings left by guests on the invitation page.</p>
+            <p class="card-desc">Manage blessings left by guests on the invitation page. (Note: wishes saved in a browser stay on that device unless connected to a cloud database.)</p>
           </div>
-          <span id="wishesCountPill" class="meta-pill">0 wishes</span>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span id="wishesCountPill" class="meta-pill">0 wishes</span>
+            <button id="refreshWishesBtn" class="btn btn-sm" type="button">Refresh</button>
+            <button id="clearWishesBtn" class="btn btn-sm btn-danger" type="button" hidden>Delete All</button>
+          </div>
         </div>
         <div id="wishesAdminList"></div>
       </div>

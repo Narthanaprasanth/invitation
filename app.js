@@ -434,6 +434,26 @@
       };
       ['click', 'touchstart', 'scroll'].forEach((ev) => window.addEventListener(ev, tryAutoplay, { passive: true, once: true }));
     }
+
+    // Stop music whenever the page/tab is hidden, minimized, or closed
+    const stopMusic = () => {
+      if (audioEl && !audioEl.paused) {
+        audioEl.pause();
+      }
+      updateMusicButton(false);
+    };
+    const stopAndResetMusic = () => {
+      if (audioEl) {
+        audioEl.pause();
+        audioEl.currentTime = 0;
+      }
+      updateMusicButton(false);
+    };
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopMusic();
+    });
+    window.addEventListener('pagehide', stopAndResetMusic);
+    window.addEventListener('beforeunload', stopAndResetMusic);
   }
 
   const ADMIN_PIN = 'admin22';

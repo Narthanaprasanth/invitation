@@ -27,6 +27,7 @@
         document.querySelectorAll('.panel').forEach((p) => p.classList.remove('active'));
         btn.classList.add('active');
         $('tab-' + btn.dataset.tab).classList.add('active');
+        if (btn.dataset.tab === 'wishes') renderWishesAdmin();
       });
     });
   }
@@ -350,10 +351,12 @@
   async function renderWishesAdmin() {
     const wishes = await InviteDB.getWishes();
     $('wishesCountPill').textContent = `${wishes.length} ${wishes.length === 1 ? 'wish' : 'wishes'}`;
+    const clearBtn = $('clearWishesBtn');
+    if (clearBtn) clearBtn.hidden = wishes.length === 0;
     const list = $('wishesAdminList');
     list.innerHTML = '';
     if (!wishes.length) {
-      list.innerHTML = '<p style="color: var(--muted);">No guest wishes submitted yet.</p>';
+      list.innerHTML = '<p style="color: var(--muted);">No guest wishes saved in this browser yet.</p>';
       return;
     }
 
@@ -482,6 +485,18 @@
         phone: ''
       });
       renderContactsEditor();
+    });
+
+    // Wishes refresh & delete all
+    $('refreshWishesBtn').addEventListener('click', () => renderWishesAdmin());
+    $('clearWishesBtn').addEventListener('click', async () => {
+      if (!confirm('Delete all guest wishes saved in this browser?')) return;
+      const wishes = await InviteDB.getWishes();
+      for (const w of wishes) {
+        await InviteDB.deleteWish(w.id);
+      }
+      renderWishesAdmin();
+      showToast('All wishes deleted');
     });
 
     // Save All
