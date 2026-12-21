@@ -530,7 +530,12 @@ body {
 
 .gallery-section .eyebrow,
 .gallery-section .script-title {
-  padding-inline: 24px;
+  padding-inline: 18px;
+}
+
+.gallery-section .script-title {
+  white-space: nowrap;
+  font-size: clamp(44px, 12.2vw, 62px);
 }
 
 .gal-track {
