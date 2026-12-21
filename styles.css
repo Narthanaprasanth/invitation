@@ -1,7 +1,7 @@
-/* Local Shalma font file */
+/* Local Lonia Latter font file */
 @font-face {
-  font-family: 'Shalma';
-  src: url('fonts/Shalma.otf') format('opentype');
+  font-family: 'LoniaLatter';
+  src: url('fonts/LoniaLatter.otf') format('opentype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -24,7 +24,7 @@
   --card-shadow: 0 24px 80px rgba(0, 0, 0, 0.42);
   --backdrop: radial-gradient(circle at 50% 25%, #615b58 0%, #3d3937 65%, #2b2827 100%);
   --font-display: 'Bodoni Moda', Georgia, serif;
-  --font-script: 'Shalma', 'Great Vibes', cursive;
+  --font-script: 'LoniaLatter', 'Great Vibes', cursive;
   --font-label: 'Tenor Sans', sans-serif;
   --font-body: 'EB Garamond', Georgia, serif;
 }
