@@ -273,6 +273,10 @@
       img.src = makeUrl(heroMedia.blob);
       img.hidden = false;
       placeholder.hidden = true;
+    } else if (heroMedia && heroMedia.file) {
+      img.src = heroMedia.file;
+      img.hidden = false;
+      placeholder.hidden = true;
     } else {
       img.hidden = true;
       placeholder.hidden = false;
@@ -294,7 +298,8 @@
     }
 
     items.forEach((item, idx) => {
-      const url = makeUrl(item.blob);
+      const url = item.blob ? makeUrl(item.blob) : item.file;
+      if (!url) return;
       const card = document.createElement('div');
       card.className = 'gal-card';
       const img = document.createElement('img');
@@ -390,9 +395,9 @@
     audioEl = $('bgmAudio');
     const btn = $('bgmBtn');
 
-    if (bgmMedia && bgmMedia.blob) {
+    if (bgmMedia && (bgmMedia.blob || bgmMedia.file)) {
       hasAudio = true;
-      audioEl.src = makeUrl(bgmMedia.blob);
+      audioEl.src = bgmMedia.blob ? makeUrl(bgmMedia.blob) : bgmMedia.file;
       audioEl.loop = musicSettings ? musicSettings.loop !== false : true;
       audioEl.volume = musicSettings && typeof musicSettings.volume === 'number' ? musicSettings.volume : 0.7;
       btn.title = musicSettings && musicSettings.title ? `Music: ${musicSettings.title}` : 'Play / Pause Music';
@@ -500,6 +505,16 @@
     });
   }
 
+  async function loadBundledSiteData() {
+    try {
+      const res = await fetch('assets/site-data.json', { cache: 'no-cache' });
+      if (!res.ok) return null;
+      return await res.json();
+    } catch {
+      return null;
+    }
+  }
+
   async function init() {
     spawnPetals();
     initReveal();
@@ -507,13 +522,25 @@
 
     try {
       cleanupUrls();
-      const [settings, heroMedia, bgmMedia, gallery, wishes] = await Promise.all([
+      const [bundled, idbSettingsRaw, idbHero, idbBgm, idbGallery, idbWishes] = await Promise.all([
+        loadBundledSiteData(),
         InviteDB.getSettings(),
         InviteDB.getMedia('heroImage'),
         InviteDB.getMedia('bgmAudio'),
         InviteDB.getGallery(),
         InviteDB.getWishes()
       ]);
+
+      // Use bundled site-data.json for all visitors; allow local IndexedDB overrides if saved in Admin
+      const hasLocalSettings = JSON.stringify(idbSettingsRaw) !== JSON.stringify(InviteDB.DEFAULT_SETTINGS);
+      const settings = hasLocalSettings
+        ? idbSettingsRaw
+        : (bundled && bundled.settings ? bundled.settings : idbSettingsRaw);
+
+      const heroMedia = (idbHero && idbHero.blob) ? idbHero : (bundled ? bundled.heroImage : null);
+      const bgmMedia = (idbBgm && idbBgm.blob) ? idbBgm : (bundled ? bundled.bgmAudio : null);
+      const gallery = (idbGallery && idbGallery.length > 0) ? idbGallery : (bundled && Array.isArray(bundled.gallery) ? bundled.gallery : []);
+      const wishes = (idbWishes && idbWishes.length > 0) ? idbWishes : (bundled && Array.isArray(bundled.wishes) ? bundled.wishes : []);
 
       renderSettings(settings);
       renderHeroImage(heroMedia);

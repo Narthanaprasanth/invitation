@@ -1,0 +1,97 @@
+{
+  "settings": {
+    "groomName": "VISHNU",
+    "brideName": "Naimika",
+    "tagline": "Together with their families",
+    "inviteQuote": "With the blessings of our elders and the love of our dear ones, we joyfully invite you to celebrate the beginning of our forever.",
+    "eventDateISO": "2027-01-17T11:00",
+    "countdownHeading": "Counting down",
+    "countdownSub": "until we say I do",
+    "familiesTitle": "Our Families",
+    "groomParents": "Son of Mr. Mohanan(late) & Mrs. Sheela",
+    "brideParents": "Daughter of Mr. Prasanth kumar & Mrs. Bindu T P",
+    "events": [
+      {
+        "id": "evt-muhurtham",
+        "title": "Muhurtham",
+        "date": "Sunday, 17 January 2027",
+        "time": "11:00 AM – 12:00 PM",
+        "venue": "St Joseph Auditorium ",
+        "address": "Sulthan Bathery-Devarshola-Gudalur Rd, Sultan Bathery",
+        "mapUrl": "https://maps.app.goo.gl/K5NBDw4M1Cv8G5Cx8",
+        "note": ""
+      }
+    ],
+    "momentsEyebrow": "— MOMENTS —",
+    "momentsHeadingLine1": "Moments to",
+    "momentsHeadingLine2": "treasure",
+    "wishesEyebrow": "— BLESSINGS —",
+    "wishesHeading": "Wishes & Love",
+    "connectEyebrow": "— GET IN TOUCH —",
+    "connectHeading": "Connect with us",
+    "connectSub": "Any questions? Reach out — we'd be happy to help.",
+    "whatsappMessage": "Hi! Reaching out regarding the wedding invitation.",
+    "contacts": [
+      {
+        "id": "c-2",
+        "role": "Bride's Family",
+        "name": "Prasanth kumar",
+        "phone": "9407991707"
+      }
+    ],
+    "footerText": "We cannot wait to celebrate with you",
+    "music": {
+      "title": "Wedding Melody",
+      "volume": 0.7,
+      "loop": true,
+      "autoplayOnInteract": true
+    }
+  },
+  "heroImage": {
+    "file": "assets/hero.jpeg",
+    "type": "image/jpeg",
+    "name": "WhatsApp Image 2026-12-21 at 10.47.34 PM.jpeg",
+    "size": 127880
+  },
+  "bgmAudio": {
+    "file": "assets/bgm.mp3",
+    "type": "audio/mpeg",
+    "name": "WhatsApp_Audio_42s_to_1m43s (1).mp3",
+    "size": 1327973
+  },
+  "gallery": [
+    {
+      "file": "assets/gallery-01.jpeg",
+      "type": "image/jpeg",
+      "name": "WhatsApp Image 2026-12-21 at 11.51.12 PM.jpeg",
+      "size": 211903,
+      "caption": "",
+      "order": 0
+    },
+    {
+      "file": "assets/gallery-02.jpeg",
+      "type": "image/jpeg",
+      "name": "WhatsApp Image 2026-12-21 at 11.50.34 PM.jpeg",
+      "size": 1153600,
+      "caption": "",
+      "order": 1
+    },
+    {
+      "file": "assets/gallery-03.jpeg",
+      "type": "image/jpeg",
+      "name": "WhatsApp Image 2026-12-21 at 11.49.36 PM.jpeg",
+      "size": 826184,
+      "caption": "",
+      "order": 2
+    },
+    {
+      "file": "assets/gallery-04.jpeg",
+      "type": "image/jpeg",
+      "name": "WhatsApp Image 2026-12-21 at 11.46.33 PM.jpeg",
+      "size": 741631,
+      "caption": "",
+      "order": 3
+    }
+  ],
+  "wishes": []
+}
