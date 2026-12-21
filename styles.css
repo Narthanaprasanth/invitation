@@ -292,9 +292,9 @@ body {
 
 .script-title {
   font-family: var(--font-script);
-  font-weight: 500;
-  font-size: clamp(44px, 12vw, 56px);
-  line-height: 1.05;
+  font-weight: 400;
+  font-size: clamp(58px, 16vw, 76px);
+  line-height: 1.08;
   color: var(--accent);
   margin: 0 0 18px;
 }
@@ -383,9 +383,10 @@ body {
 
 .family-amp {
   font-family: var(--font-script);
-  font-size: 32px;
+  font-weight: 400;
+  font-size: 48px;
   color: var(--accent);
-  line-height: 0.9;
+  line-height: 0.95;
 }
 
 /* EVENTS SECTION */
@@ -416,10 +417,11 @@ body {
 
 .event-title {
   font-family: var(--font-script);
-  font-size: 40px;
-  line-height: 1;
+  font-weight: 400;
+  font-size: 56px;
+  line-height: 1.08;
   color: var(--accent);
-  margin: 0 0 12px;
+  margin: 0 0 14px;
 }
 
 .event-meta {
@@ -883,10 +885,11 @@ body {
 
 .footer-monogram {
   font-family: var(--font-script);
-  font-size: 40px;
+  font-weight: 400;
+  font-size: 56px;
   color: var(--accent);
-  line-height: 1;
-  margin-bottom: 6px;
+  line-height: 1.05;
+  margin-bottom: 8px;
 }
 
 .footer-text {
