@@ -431,7 +431,42 @@
     }
   }
 
+  const ADMIN_PIN = 'admin22';
+
+  function openPinModal() {
+    $('pinError').hidden = true;
+    $('pinInput').value = '';
+    $('pinModal').classList.add('open');
+    setTimeout(() => $('pinInput').focus(), 60);
+  }
+
+  function closePinModal() {
+    $('pinModal').classList.remove('open');
+  }
+
   function wireInteractions() {
+    const adminBtn = $('openAdminBtn');
+    if (adminBtn) {
+      adminBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        openPinModal();
+      });
+    }
+    $('pinClose').addEventListener('click', closePinModal);
+    $('pinModal').addEventListener('click', (e) => {
+      if (e.target === $('pinModal')) closePinModal();
+    });
+    $('pinForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if ($('pinInput').value === ADMIN_PIN) {
+        sessionStorage.setItem('inviteAdminUnlocked', '1');
+        window.location.href = 'admin.html';
+      } else {
+        $('pinError').hidden = false;
+        $('pinInput').select();
+      }
+    });
+
     $('btnWhatsApp').addEventListener('click', () => openContactSheet('whatsapp'));
     $('btnCallUs').addEventListener('click', () => openContactSheet('call'));
     $('sheetClose').addEventListener('click', closeContactSheet);
@@ -447,6 +482,7 @@
       if (e.key === 'Escape') {
         closeLightbox();
         closeContactSheet();
+        closePinModal();
       }
     });
 

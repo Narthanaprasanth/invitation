@@ -551,7 +551,30 @@
     await Promise.all([renderGalleryAdmin(), renderWishesAdmin()]);
   }
 
+  const ADMIN_PIN = 'admin22';
+
+  function checkAdminLock() {
+    const lock = $('adminLockScreen');
+    if (sessionStorage.getItem('inviteAdminUnlocked') === '1') {
+      lock.hidden = true;
+      return;
+    }
+    lock.hidden = false;
+    setTimeout(() => $('adminLockInput').focus(), 60);
+    $('adminLockForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if ($('adminLockInput').value === ADMIN_PIN) {
+        sessionStorage.setItem('inviteAdminUnlocked', '1');
+        lock.hidden = true;
+      } else {
+        $('adminLockError').hidden = false;
+        $('adminLockInput').select();
+      }
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
+    checkAdminLock();
     wireControls();
     loadAll().catch((err) => {
       console.error(err);

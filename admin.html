@@ -10,6 +10,21 @@
   <link rel="stylesheet" href="admin.css" />
 </head>
 <body>
+  <!-- PIN Lock Screen (when opening admin.html directly) -->
+  <div id="adminLockScreen" class="lock-overlay" hidden>
+    <div class="lock-card">
+      <div class="lock-mark">W</div>
+      <h2>Admin Access</h2>
+      <p>Enter PIN to open the invitation dashboard.</p>
+      <form id="adminLockForm">
+        <input id="adminLockInput" type="password" placeholder="Enter PIN" autocomplete="off" required />
+        <p id="adminLockError" class="lock-error" hidden>Incorrect PIN. Please try again.</p>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Unlock Admin</button>
+      </form>
+      <a href="index.html" class="lock-back">← Back to Invitation</a>
+    </div>
+  </div>
+
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
