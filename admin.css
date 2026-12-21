@@ -21,10 +21,10 @@
   --line2: rgba(168, 33, 58, 0.34);
   --danger: #b3261e;
   --radius: 16px;
-  --font-display: 'Bodoni Moda', Georgia, serif;
+  --font-display: 'Tenor Sans', sans-serif;
   --font-script: 'LoniaLatter', 'Great Vibes', cursive;
   --font-label: 'Tenor Sans', sans-serif;
-  --font-body: 'EB Garamond', Georgia, serif;
+  --font-body: 'Tenor Sans', sans-serif;
 }
 
 *, *::before, *::after {
