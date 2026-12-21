@@ -88,10 +88,16 @@
     $('inviteQuoteEl').textContent = s.inviteQuote || '';
     if ($('groomFullNameEl')) $('groomFullNameEl').textContent = s.groomFullName || 'Vishnu Mohan';
     if ($('brideFullNameEl')) $('brideFullNameEl').textContent = s.brideFullName || 'Naimika Prasanth';
-    $('groomParentsEl').textContent = s.groomParents || 'S/O Mohanan (Late) & Sheela';
-    $('brideParentsEl').textContent = s.brideParents || 'D/O Prasanth & Bindu';
-    if ($('groomAddressEl')) $('groomAddressEl').textContent = s.groomAddress || '';
-    if ($('brideAddressEl')) $('brideAddressEl').textContent = s.brideAddress || '';
+    $('groomParentsEl').textContent = s.groomParents || '';
+    $('brideParentsEl').textContent = s.brideParents || '';
+    if ($('groomAddressEl')) {
+      $('groomAddressEl').textContent = s.groomAddress || '';
+      $('groomAddressEl').hidden = !s.groomAddress;
+    }
+    if ($('brideAddressEl')) {
+      $('brideAddressEl').textContent = s.brideAddress || '';
+      $('brideAddressEl').hidden = !s.brideAddress;
+    }
 
     $('cdHeading').textContent = s.countdownHeading || 'Counting down';
     $('cdSub').textContent = s.countdownSub || 'until we say I do';
