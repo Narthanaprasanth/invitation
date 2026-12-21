@@ -344,8 +344,12 @@ body {
 
 /* FAMILIES SECTION */
 .invite-quote {
-  font-size: 19px;
-  font-style: italic;
+  font-family: var(--font-label);
+  font-size: 11px;
+  font-style: normal;
+  letter-spacing: 0.22em;
+  line-height: 1.95;
+  text-transform: uppercase;
   color: var(--ink2);
   max-width: 360px;
   margin: 0 auto 28px;
