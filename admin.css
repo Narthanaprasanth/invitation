@@ -1,3 +1,16 @@
+@font-face {
+  font-family: 'Bickley Script Std';
+  src: local('Bickley Script Std Regular'),
+       local('Bickley Script Std'),
+       local('Bickley Script'),
+       url('fonts/BickleyScriptStd-Regular.woff2') format('woff2'),
+       url('fonts/BickleyScriptStd-Regular.otf') format('opentype'),
+       url('fonts/BickleyScriptStd-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* Admin Dashboard Styles — Matches Wedding Invitation Palette */
 :root {
   --bg: #faf5ee;
@@ -13,6 +26,10 @@
   --line2: rgba(168, 33, 58, 0.34);
   --danger: #b3261e;
   --radius: 16px;
+  --font-display: 'Bodoni Moda', Georgia, serif;
+  --font-script: 'Bickley Script Std', 'Bickley Script', 'Great Vibes', cursive;
+  --font-label: 'Tenor Sans', sans-serif;
+  --font-body: 'EB Garamond', Georgia, serif;
 }
 
 *, *::before, *::after {
@@ -27,7 +44,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-label);
   font-size: 14px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -69,14 +86,14 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'WindSong', cursive;
+  font-family: var(--font-script);
   font-size: 24px;
   flex-shrink: 0;
 }
 
 .brand h1 {
   margin: 0;
-  font-family: 'Cinzel', serif;
+  font-family: var(--font-display);
   font-size: 16px;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -216,7 +233,7 @@ body {
 
 .card-title {
   margin: 0 0 4px;
-  font-family: 'Cinzel', serif;
+  font-family: var(--font-display);
   font-size: 15px;
   letter-spacing: 0.05em;
   color: var(--ink);
@@ -373,21 +390,21 @@ body {
 }
 
 .hero-preview-names .g {
-  font-family: 'Montserrat', sans-serif;
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-weight: 700;
   font-size: 26px;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.1em;
   color: var(--ink);
   text-transform: uppercase;
-  line-height: 0.95;
+  line-height: 0.96;
 }
 
 .hero-preview-names .b {
-  font-family: 'WindSong', cursive;
-  font-size: 36px;
+  font-family: var(--font-script);
+  font-size: 38px;
   color: var(--accent);
-  line-height: 0.78;
-  margin-top: -10px;
+  line-height: 0.85;
+  margin-top: -8px;
 }
 
 /* Gallery Grid */
@@ -511,7 +528,7 @@ body {
 }
 
 .repeat-item-head strong {
-  font-family: 'Cinzel', serif;
+  font-family: var(--font-display);
   font-size: 13px;
   color: var(--ink);
 }

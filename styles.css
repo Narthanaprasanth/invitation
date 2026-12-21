@@ -1,3 +1,17 @@
+/* Optional local/licensed Bickley Script Std font file (drop into /fonts/ to load for all guests) */
+@font-face {
+  font-family: 'Bickley Script Std';
+  src: local('Bickley Script Std Regular'),
+       local('Bickley Script Std'),
+       local('Bickley Script'),
+       url('fonts/BickleyScriptStd-Regular.woff2') format('woff2'),
+       url('fonts/BickleyScriptStd-Regular.otf') format('opentype'),
+       url('fonts/BickleyScriptStd-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* Wedding Invitation Styles — Warm Ivory, Rose Crimson & Soft Gold */
 :root {
   --bg: #fffdf9;
@@ -14,6 +28,10 @@
   --card: rgba(255, 255, 255, 0.88);
   --card-shadow: 0 24px 80px rgba(0, 0, 0, 0.42);
   --backdrop: radial-gradient(circle at 50% 25%, #615b58 0%, #3d3937 65%, #2b2827 100%);
+  --font-display: 'Bodoni Moda', Georgia, serif;
+  --font-script: 'Bickley Script Std', 'Bickley Script', 'Great Vibes', cursive;
+  --font-label: 'Tenor Sans', sans-serif;
+  --font-body: 'EB Garamond', Georgia, serif;
 }
 
 *, *::before, *::after {
@@ -34,8 +52,8 @@ body {
   min-height: 100vh;
   background: var(--backdrop);
   color: var(--ink);
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 18px;
+  font-family: var(--font-body);
+  font-size: 19px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   display: flex;
@@ -151,7 +169,7 @@ body {
 
 .hero-placeholder p {
   margin: 0;
-  font-family: 'Cinzel', serif;
+  font-family: var(--font-label);
   font-size: 11px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -160,7 +178,7 @@ body {
 
 .hero-placeholder a {
   margin-top: 10px;
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--font-body);
   font-size: 16px;
   color: var(--accent);
   text-decoration: none;
@@ -201,24 +219,24 @@ body {
 }
 
 .name-groom {
-  font-family: 'Montserrat', sans-serif;
-  font-weight: 800;
-  font-size: clamp(40px, 11vw, 54px);
-  letter-spacing: 0.06em;
-  line-height: 0.95;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(42px, 11.5vw, 56px);
+  letter-spacing: 0.12em;
+  line-height: 0.96;
   color: var(--ink);
   text-transform: uppercase;
   text-shadow: 0 2px 18px rgba(255, 253, 249, 0.9);
 }
 
 .name-bride {
-  font-family: 'WindSong', cursive;
-  font-weight: 500;
-  font-size: clamp(50px, 14vw, 68px);
-  line-height: 0.78;
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(54px, 15vw, 72px);
+  line-height: 0.85;
   color: var(--accent);
-  margin-top: -18px;
-  transform: rotate(-2deg);
+  margin-top: -12px;
+  transform: rotate(-1.5deg);
   text-shadow: 0 2px 16px rgba(255, 253, 249, 0.95);
 }
 
@@ -229,7 +247,7 @@ body {
   gap: 8px;
   color: var(--ink2);
   text-decoration: none;
-  font-family: 'Cinzel', serif;
+  font-family: var(--font-label);
   font-size: 11px;
   letter-spacing: 0.34em;
   text-transform: uppercase;
@@ -266,7 +284,7 @@ body {
 }
 
 .eyebrow {
-  font-family: 'Cinzel', serif;
+  font-family: var(--font-label);
   font-size: 11px;
   letter-spacing: 0.28em;
   text-transform: uppercase;
@@ -275,7 +293,7 @@ body {
 }
 
 .script-title {
-  font-family: 'WindSong', cursive;
+  font-family: var(--font-script);
   font-weight: 500;
   font-size: clamp(44px, 12vw, 56px);
   line-height: 1.05;
@@ -284,7 +302,7 @@ body {
 }
 
 .serif-title {
-  font-family: 'Cinzel', serif;
+  font-family: var(--font-label);
   font-weight: 500;
   font-size: 26px;
   letter-spacing: 0.08em;
@@ -351,7 +369,7 @@ body {
 }
 
 .family-label {
-  font-family: 'Cinzel', serif;
+  font-family: var(--font-label);
   font-size: 10px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -366,7 +384,7 @@ body {
 }
 
 .family-amp {
-  font-family: 'WindSong', cursive;
+  font-family: var(--font-script);
   font-size: 32px;
   color: var(--accent);
   line-height: 0.9;
@@ -399,7 +417,7 @@ body {
 }
 
 .event-title {
-  font-family: 'WindSong', cursive;
+  font-family: var(--font-script);
   font-size: 40px;
   line-height: 1;
   color: var(--accent);
@@ -407,7 +425,7 @@ body {
 }
 
 .event-meta {
-  font-family: 'Cinzel', serif;
+  font-family: var(--font-label);
   font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -446,7 +464,7 @@ body {
   border: 1px solid var(--line2);
   color: var(--accent);
   text-decoration: none;
-  font-family: 'Cinzel', serif;
+  font-family: var(--font-label);
   font-size: 11px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -485,7 +503,7 @@ body {
 }
 
 .cd-num {
-  font-family: 'Cinzel', serif;
+  font-family: var(--font-label);
   font-size: 28px;
   font-weight: 600;
   color: var(--accent);
@@ -493,7 +511,7 @@ body {
 }
 
 .cd-label {
-  font-family: 'Cinzel', serif;
+  font-family: var(--font-label);
   font-size: 9px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -619,7 +637,7 @@ body {
 .wish-form input,
 .wish-form textarea {
   width: 100%;
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--font-body);
   font-size: 17px;
   color: var(--ink);
   background: var(--bg);
@@ -643,7 +661,7 @@ body {
   border: none;
   background: var(--accent);
   color: #fff;
-  font-family: 'Cinzel', serif;
+  font-family: var(--font-label);
   font-size: 12px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -683,7 +701,7 @@ body {
 
 .wish-author {
   margin: 0;
-  font-family: 'Cinzel', serif;
+  font-family: var(--font-label);
   font-size: 11px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -716,7 +734,7 @@ body {
   min-width: 158px;
   padding: 13px 22px;
   border-radius: 18px;
-  font-family: 'Cinzel', serif;
+  font-family: var(--font-label);
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.2em;
@@ -794,7 +812,7 @@ body {
 
 .sheet-title {
   margin: 0;
-  font-family: 'Cinzel', serif;
+  font-family: var(--font-label);
   font-size: 13px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -838,7 +856,7 @@ body {
 }
 
 .sheet-contact-role {
-  font-family: 'Cinzel', serif;
+  font-family: var(--font-label);
   font-size: 10px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -853,9 +871,9 @@ body {
 }
 
 .sheet-contact-num {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--muted);
-  font-family: sans-serif;
+  font-family: var(--font-label);
 }
 
 .footer {
@@ -866,7 +884,7 @@ body {
 }
 
 .footer-monogram {
-  font-family: 'WindSong', cursive;
+  font-family: var(--font-script);
   font-size: 40px;
   color: var(--accent);
   line-height: 1;
@@ -889,7 +907,7 @@ body {
   border: 1px solid var(--line);
   color: var(--muted);
   text-decoration: none;
-  font-family: 'Cinzel', serif;
+  font-family: var(--font-label);
   font-size: 10px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -999,7 +1017,7 @@ body {
   color: #fff;
   padding: 9px 18px;
   border-radius: 999px;
-  font-family: 'Cinzel', serif;
+  font-family: var(--font-label);
   font-size: 11px;
   letter-spacing: 0.12em;
   opacity: 0;
