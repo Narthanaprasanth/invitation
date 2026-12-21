@@ -1,14 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin Panel | Wedding Invitation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Tenor+Sans&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Tenor+Sans&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="admin.css" />
 </head>
+
 <body>
   <!-- PIN Lock Screen (when opening admin.html directly) -->
   <div id="adminLockScreen" class="lock-overlay" hidden>
@@ -45,7 +49,9 @@
     <div class="notice">
       <span>💡</span>
       <div>
-        All uploaded photos, background music, and details are saved directly in your browser's local storage (<strong>IndexedDB</strong>) so large images &amp; MP3 files work instantly with no server needed. Use the <strong>Backup</strong> tab anytime to export/import your full invitation.
+        All uploaded photos, background music, and details are saved directly in your browser's local storage
+        (<strong>IndexedDB</strong>) so large images &amp; MP3 files work instantly with no server needed. Use the
+        <strong>Backup</strong> tab anytime to export/import your full invitation.
       </div>
     </div>
 
@@ -72,7 +78,8 @@
         <div class="hero-admin-grid">
           <div class="hero-preview-frame">
             <img id="heroPreviewImg" alt="Hero preview" hidden />
-            <div id="heroPreviewEmpty" class="hero-preview-empty">No hero photo uploaded yet.<br>Upload one on the right.</div>
+            <div id="heroPreviewEmpty" class="hero-preview-empty">No hero photo uploaded yet.<br>Upload one on the
+              right.</div>
             <div class="hero-preview-fade"></div>
             <div class="hero-preview-names">
               <div id="previewGroom" class="g">VISHNU</div>
@@ -198,12 +205,34 @@
 
         <div class="grid-2">
           <div class="field">
+            <label for="groomFullName">Groom Full Name (Family Card)</label>
+            <input id="groomFullName" type="text" placeholder="Vishnu Mohan" />
+          </div>
+          <div class="field">
+            <label for="brideFullName">Bride Full Name (Family Card)</label>
+            <input id="brideFullName" type="text" placeholder="Naimika Prasanth" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
             <label for="groomParents">Groom's Parents</label>
-            <input id="groomParents" type="text" />
+            <input id="groomParents" type="text" placeholder="S/O Mohanan (Late) & Sheela" />
           </div>
           <div class="field">
             <label for="brideParents">Bride's Parents</label>
-            <input id="brideParents" type="text" />
+            <input id="brideParents" type="text" placeholder="D/O Prasanth & Bindu" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="groomAddress">Groom Address &amp; Family Names</label>
+            <textarea id="groomAddress" rows="3" placeholder="Mohanam, Kuppadi P.O.,&#10;Sulthan Bathery&#10;With Rahul, Monisha, Amikha &amp; Idhika"></textarea>
+          </div>
+          <div class="field">
+            <label for="brideAddress">Bride Address &amp; Family Names</label>
+            <textarea id="brideAddress" rows="3" placeholder="Narthanalayam, Nenmeni P.O.,&#10;Sulthan Bathery&#10;With Narthana"></textarea>
           </div>
         </div>
       </div>
@@ -282,7 +311,8 @@
         <div class="card-header">
           <div>
             <h2 class="card-title">Guest Wishes</h2>
-            <p class="card-desc">Manage blessings left by guests on the invitation page. (Note: wishes saved in a browser stay on that device unless connected to a cloud database.)</p>
+            <p class="card-desc">Manage blessings left by guests on the invitation page. (Note: wishes saved in a
+              browser stay on that device unless connected to a cloud database.)</p>
           </div>
           <div style="display: flex; align-items: center; gap: 8px;">
             <span id="wishesCountPill" class="meta-pill">0 wishes</span>
@@ -300,7 +330,8 @@
         <div class="card-header">
           <div>
             <h2 class="card-title">Export &amp; Import Backup</h2>
-            <p class="card-desc">Download a single JSON file containing all settings, photos, music, and wishes so you can move it to another device or browser.</p>
+            <p class="card-desc">Download a single JSON file containing all settings, photos, music, and wishes so you
+              can move it to another device or browser.</p>
           </div>
         </div>
         <div style="display: flex; gap: 12px; flex-wrap: wrap;">
@@ -329,4 +360,5 @@
   <script src="storage.js"></script>
   <script src="admin.js"></script>
 </body>
+
 </html>
