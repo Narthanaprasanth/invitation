@@ -1,11 +1,6 @@
 @font-face {
-  font-family: 'Bickley Script Std';
-  src: local('Bickley Script Std Regular'),
-       local('Bickley Script Std'),
-       local('Bickley Script'),
-       url('fonts/BickleyScriptStd-Regular.woff2') format('woff2'),
-       url('fonts/BickleyScriptStd-Regular.otf') format('opentype'),
-       url('fonts/BickleyScriptStd-Regular.ttf') format('truetype');
+  font-family: 'Shalma';
+  src: url('fonts/Shalma.otf') format('opentype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -27,7 +22,7 @@
   --danger: #b3261e;
   --radius: 16px;
   --font-display: 'Bodoni Moda', Georgia, serif;
-  --font-script: 'Bickley Script Std', 'Bickley Script', 'Great Vibes', cursive;
+  --font-script: 'Shalma', 'Great Vibes', cursive;
   --font-label: 'Tenor Sans', sans-serif;
   --font-body: 'EB Garamond', Georgia, serif;
 }
@@ -389,22 +384,26 @@ body {
   pointer-events: none;
 }
 
-.hero-preview-names .g {
+.hero-preview-names .g,
+.hero-preview-names .b {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 26px;
-  letter-spacing: 0.1em;
-  color: var(--ink);
+  font-size: 24px;
+  letter-spacing: 0.14em;
+  padding-left: 0.14em;
   text-transform: uppercase;
-  line-height: 0.96;
+  line-height: 1.08;
+  margin: 0;
+  text-align: center;
+}
+
+.hero-preview-names .g {
+  color: var(--ink);
 }
 
 .hero-preview-names .b {
-  font-family: var(--font-script);
-  font-size: 38px;
   color: var(--accent);
-  line-height: 0.85;
-  margin-top: -8px;
+  margin-top: 4px;
 }
 
 /* Gallery Grid */
