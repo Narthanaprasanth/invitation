@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel | Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Inter:wght@400;500;600;700&family=Montserrat:wght@800&family=WindSong:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">W</div>
+        <div>
+          <h1>Invitation Admin</h1>
+          <p>Upload photos, music &amp; edit wedding details</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a href="index.html" target="_blank" class="btn">Preview Invitation ↗</a>
+        <button id="saveAllBtn" class="btn btn-primary" type="button">Save Changes</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="notice">
+      <span>💡</span>
+      <div>
+        All uploaded photos, background music, and details are saved directly in your browser's local storage (<strong>IndexedDB</strong>) so large images &amp; MP3 files work instantly with no server needed. Use the <strong>Backup</strong> tab anytime to export/import your full invitation.
+      </div>
+    </div>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" type="button" data-tab="media">Hero Photo &amp; Moments</button>
+      <button class="tab-btn" type="button" data-tab="music">Background Music</button>
+      <button class="tab-btn" type="button" data-tab="details">Couple &amp; Details</button>
+      <button class="tab-btn" type="button" data-tab="events">Events &amp; Contacts</button>
+      <button class="tab-btn" type="button" data-tab="wishes">Wishes</button>
+      <button class="tab-btn" type="button" data-tab="backup">Backup / Reset</button>
+    </nav>
+
+    <!-- TAB 1: HERO PHOTO & MOMENTS GALLERY -->
+    <section id="tab-media" class="panel active">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Hero Wedding Picture</h2>
+            <p class="card-desc">Displayed full-screen behind the couple's names on the opening screen.</p>
+          </div>
+          <button id="removeHeroBtn" class="btn btn-sm btn-danger" type="button" hidden>Remove Photo</button>
+        </div>
+
+        <div class="hero-admin-grid">
+          <div class="hero-preview-frame">
+            <img id="heroPreviewImg" alt="Hero preview" hidden />
+            <div id="heroPreviewEmpty" class="hero-preview-empty">No hero photo uploaded yet.<br>Upload one on the right.</div>
+            <div class="hero-preview-fade"></div>
+            <div class="hero-preview-names">
+              <div id="previewGroom" class="g">VISHNU</div>
+              <div id="previewBride" class="b">Naimika</div>
+            </div>
+          </div>
+
+          <div>
+            <div id="heroDropzone" class="dropzone" tabindex="0">
+              <strong>Click or drop hero photo here</strong>
+              <span>Recommended: portrait image (JPG, PNG, WebP)</span>
+              <input id="heroFileInput" type="file" accept="image/*" hidden />
+            </div>
+            <p id="heroFileInfo" style="margin-top: 12px; font-size: 13px; color: var(--muted);"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Moments to Treasure (Gallery Photos)</h2>
+            <p class="card-desc">Add multiple couple photos for the scrollable carousel on the invitation.</p>
+          </div>
+          <span id="galleryCountPill" class="meta-pill">0 photos</span>
+        </div>
+
+        <div id="galDropzone" class="dropzone" tabindex="0">
+          <strong>Click or drop multiple photos here</strong>
+          <span>Select 1 or more images at once (JPG, PNG, WebP)</span>
+          <input id="galFileInput" type="file" accept="image/*" multiple hidden />
+        </div>
+
+        <div id="galAdminGrid" class="gal-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: BACKGROUND MUSIC -->
+    <section id="tab-music" class="panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Invitation Background Music</h2>
+            <p class="card-desc">Upload your wedding song. Guests can play or pause it from the floating button.</p>
+          </div>
+          <button id="removeBgmBtn" class="btn btn-sm btn-danger" type="button" hidden>Remove Music</button>
+        </div>
+
+        <div id="bgmDropzone" class="dropzone" tabindex="0">
+          <strong>Click or drop audio file here</strong>
+          <span>Supports MP3, WAV, OGG, M4A, AAC</span>
+          <input id="bgmFileInput" type="file" accept="audio/*" hidden />
+        </div>
+
+        <div id="bgmCurrentBox" class="audio-box" hidden>
+          <div class="audio-meta">
+            <span id="bgmFileName" class="audio-name">song.mp3</span>
+            <span id="bgmFileSize" class="audio-size"></span>
+          </div>
+          <audio id="bgmPreviewAudio" controls></audio>
+        </div>
+
+        <div style="margin-top: 20px;" class="grid-2">
+          <div class="field">
+            <label for="musicTitle">Track Title (shown on tooltip)</label>
+            <input id="musicTitle" type="text" placeholder="Wedding Melody" />
+          </div>
+          <div class="field">
+            <label for="musicVolume">Default Volume: <span id="musicVolumeVal">70%</span></label>
+            <div class="range-row">
+              <input id="musicVolume" type="range" min="0" max="1" step="0.05" value="0.7" />
+            </div>
+          </div>
+        </div>
+
+        <label class="checkbox-row">
+          <input id="musicLoop" type="checkbox" checked />
+          Loop music continuously
+        </label>
+        <label class="checkbox-row">
+          <input id="musicAutoplay" type="checkbox" checked />
+          Auto-start music on guest's first tap or scroll
+        </label>
+      </div>
+    </section>
+
+    <!-- TAB 3: COUPLE & DETAILS -->
+    <section id="tab-details" class="panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Couple Names &amp; Opening</h2>
+            <p class="card-desc">Update the names shown on the hero screen and browser tab.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="groomName">Groom Name (Uppercase Serif)</label>
+            <input id="groomName" type="text" placeholder="VISHNU" />
+          </div>
+          <div class="field">
+            <label for="brideName">Bride Name (Script)</label>
+            <input id="brideName" type="text" placeholder="Naimika" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="eventDateISO">Wedding Date &amp; Time (Countdown Target)</label>
+            <input id="eventDateISO" type="datetime-local" />
+          </div>
+          <div class="field">
+            <label for="tagline">Opening Tagline</label>
+            <input id="tagline" type="text" placeholder="Together with their families" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="inviteQuote">Invitation Message</label>
+          <textarea id="inviteQuote" rows="3"></textarea>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="groomParents">Groom's Parents</label>
+            <input id="groomParents" type="text" />
+          </div>
+          <div class="field">
+            <label for="brideParents">Bride's Parents</label>
+            <input id="brideParents" type="text" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Section Headings &amp; Footer</h2>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="momentsLine1">Gallery Heading Line 1</label>
+            <input id="momentsLine1" type="text" placeholder="Moments to" />
+          </div>
+          <div class="field">
+            <label for="momentsLine2">Gallery Heading Line 2</label>
+            <input id="momentsLine2" type="text" placeholder="treasure" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="cdHeading">Countdown Heading</label>
+            <input id="cdHeading" type="text" placeholder="Counting down" />
+          </div>
+          <div class="field">
+            <label for="cdSub">Countdown Subtitle</label>
+            <input id="cdSub" type="text" placeholder="until we say I do" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="footerText">Footer Message</label>
+          <input id="footerText" type="text" placeholder="We cannot wait to celebrate with you" />
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="connectSub">Connect Section Subtitle</label>
+            <input id="connectSub" type="text" placeholder="Any questions? Reach out — we'd be happy to help." />
+          </div>
+          <div class="field">
+            <label for="whatsappMessage">Default WhatsApp Message</label>
+            <input id="whatsappMessage" type="text" placeholder="Hi! Reaching out regarding the wedding invitation." />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: EVENTS & CONTACTS -->
+    <section id="tab-events" class="panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Wedding Events</h2>
+            <p class="card-desc">Add ceremony, reception, haldi, or sangeet details.</p>
+          </div>
+          <button id="addEventBtn" class="btn btn-sm" type="button">+ Add Event</button>
+        </div>
+        <div id="eventsEditor"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Family Contacts / RSVP</h2>
+            <p class="card-desc">Guests can tap Call directly from the invitation.</p>
+          </div>
+          <button id="addContactBtn" class="btn btn-sm" type="button">+ Add Contact</button>
+        </div>
+        <div id="contactsEditor"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: WISHES -->
+    <section id="tab-wishes" class="panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Guest Wishes</h2>
+            <p class="card-desc">Manage blessings left by guests on the invitation page.</p>
+          </div>
+          <span id="wishesCountPill" class="meta-pill">0 wishes</span>
+        </div>
+        <div id="wishesAdminList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: BACKUP & RESET -->
+    <section id="tab-backup" class="panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Export &amp; Import Backup</h2>
+            <p class="card-desc">Download a single JSON file containing all settings, photos, music, and wishes so you can move it to another device or browser.</p>
+          </div>
+        </div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <button id="exportBtn" class="btn btn-primary" type="button">Download Backup (.json)</button>
+          <label class="btn" style="cursor: pointer;">
+            Import Backup (.json)
+            <input id="importInput" type="file" accept=".json,application/json" hidden />
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Reset Everything</h2>
+            <p class="card-desc">Deletes all uploaded photos, music, wishes, and restores default text.</p>
+          </div>
+        </div>
+        <button id="resetAllBtn" class="btn btn-danger" type="button">Reset to Defaults</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="storage.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
