@@ -180,7 +180,8 @@
   let activeWaMessage = 'Hi! Reaching out regarding the wedding invitation.';
 
   function sanitizePhoneForWa(phone) {
-    return String(phone || '').replace(/[^\d]/g, '');
+    const digits = String(phone || '').replace(/[^\d]/g, '');
+    return digits.length === 10 ? '91' + digits : digits;
   }
 
   function openContactSheet(mode) {
