@@ -83,11 +83,15 @@
 
     $('groomName').textContent = groom;
     $('brideName').textContent = bride;
-    $('taglineEl').textContent = s.tagline || '';
-    $('familiesTitleEl').textContent = s.familiesTitle || 'Our Families';
+    $('taglineEl').textContent = s.tagline || '— SEEKING YOUR BLESSINGS —';
+    $('familiesTitleEl').textContent = s.familiesTitle || 'Two families';
     $('inviteQuoteEl').textContent = s.inviteQuote || '';
-    $('groomParentsEl').textContent = s.groomParents || '';
-    $('brideParentsEl').textContent = s.brideParents || '';
+    if ($('groomFullNameEl')) $('groomFullNameEl').textContent = s.groomFullName || 'Vishnu Mohan';
+    if ($('brideFullNameEl')) $('brideFullNameEl').textContent = s.brideFullName || 'Naimika Prasanth';
+    $('groomParentsEl').textContent = s.groomParents || 'S/O Mohanan (Late) & Sheela';
+    $('brideParentsEl').textContent = s.brideParents || 'D/O Prasanth & Bindu';
+    if ($('groomAddressEl')) $('groomAddressEl').textContent = s.groomAddress || '';
+    if ($('brideAddressEl')) $('brideAddressEl').textContent = s.brideAddress || '';
 
     $('cdHeading').textContent = s.countdownHeading || 'Counting down';
     $('cdSub').textContent = s.countdownSub || 'until we say I do';
@@ -96,8 +100,8 @@
     $('momentsLine1').textContent = s.momentsHeadingLine1 || 'Moments to';
     $('momentsLine2').textContent = s.momentsHeadingLine2 || 'treasure';
 
-    $('wishesEyebrow').textContent = s.wishesEyebrow || '— BLESSINGS —';
-    $('wishesHeading').textContent = s.wishesHeading || 'Wishes & Love';
+    if ($('wishesEyebrow')) $('wishesEyebrow').textContent = s.wishesEyebrow || '— BLESSINGS —';
+    if ($('wishesHeading')) $('wishesHeading').textContent = s.wishesHeading || 'Wishes & Love';
     $('connectEyebrow').textContent = s.connectEyebrow || '— GET IN TOUCH —';
     $('connectHeading').textContent = s.connectHeading || 'Connect with us';
     $('connectSub').textContent = s.connectSub || "Any questions? Reach out — we'd be happy to help.";
@@ -363,6 +367,7 @@
 
   function renderWishes(wishes) {
     const list = $('wishesList');
+    if (!list) return;
     list.innerHTML = '';
     if (!wishes || wishes.length === 0) return;
 
@@ -511,18 +516,21 @@
       }
     });
 
-    $('wishForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const name = $('wishName').value.trim();
-      const msg = $('wishMsg').value.trim();
-      if (!name || !msg) return;
-      await InviteDB.addWish(name, msg);
-      $('wishName').value = '';
-      $('wishMsg').value = '';
-      const wishes = await InviteDB.getWishes();
-      renderWishes(wishes);
-      showToast('Thank you for your wishes!');
-    });
+    const wishForm = $('wishForm');
+    if (wishForm) {
+      wishForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = $('wishName').value.trim();
+        const msg = $('wishMsg').value.trim();
+        if (!name || !msg) return;
+        await InviteDB.addWish(name, msg);
+        $('wishName').value = '';
+        $('wishMsg').value = '';
+        const wishes = await InviteDB.getWishes();
+        renderWishes(wishes);
+        showToast('Thank you for your wishes!');
+      });
+    }
   }
 
   async function loadBundledSiteData() {
