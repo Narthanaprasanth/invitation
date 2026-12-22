@@ -217,12 +217,8 @@
     $('eventDateISO').value = settings.eventDateISO || '';
     $('tagline').value = settings.tagline || '';
     $('inviteQuote').value = settings.inviteQuote || '';
-    $('groomFullName').value = settings.groomFullName || '';
-    $('brideFullName').value = settings.brideFullName || '';
     $('groomParents').value = settings.groomParents || '';
     $('brideParents').value = settings.brideParents || '';
-    $('groomAddress').value = settings.groomAddress || '';
-    $('brideAddress').value = settings.brideAddress || '';
     $('momentsLine1').value = settings.momentsHeadingLine1 || '';
     $('momentsLine2').value = settings.momentsHeadingLine2 || '';
     $('cdHeading').value = settings.countdownHeading || '';
@@ -249,12 +245,8 @@
     settings.eventDateISO = $('eventDateISO').value;
     settings.tagline = $('tagline').value.trim();
     settings.inviteQuote = $('inviteQuote').value.trim();
-    settings.groomFullName = $('groomFullName').value.trim();
-    settings.brideFullName = $('brideFullName').value.trim();
     settings.groomParents = $('groomParents').value.trim();
     settings.brideParents = $('brideParents').value.trim();
-    settings.groomAddress = $('groomAddress').value.trim();
-    settings.brideAddress = $('brideAddress').value.trim();
     settings.momentsHeadingLine1 = $('momentsLine1').value.trim() || 'Moments to';
     settings.momentsHeadingLine2 = $('momentsLine2').value.trim() || 'treasure';
     settings.countdownHeading = $('cdHeading').value.trim() || 'Counting down';
