@@ -8,19 +8,15 @@
     "countdownHeading": "Counting down",
     "countdownSub": "until we say I do",
     "familiesTitle": "Our Families",
-    "groomFullName": "Vishnu Mohan",
-    "groomParents": "S/O Mohanan (Late) & Sheela",
-    "groomAddress": "Mohanam, Kuppadi P.O.,\nSulthan Bathery\nWith Rahul, Monisha, Amikha & Idhika",
-    "brideFullName": "Naimika Prasanth",
-    "brideParents": "D/O Prasanth & Bindu",
-    "brideAddress": "Narthanalayam, Nenmeni P.O.,\nSulthan Bathery\nWith Narthana",
+    "groomParents": "Son of Mr. Mohanan(late) & Mrs. Sheela",
+    "brideParents": "Daughter of Mr. Prasanth kumar & Mrs. Bindu T P",
     "events": [
       {
         "id": "evt-muhurtham",
         "title": "Muhurtham",
         "date": "Sunday, 17 January 2027",
         "time": "11:00 AM – 12:00 PM",
-        "venue": "St Joseph Auditorium ",
+        "venue": "St Joseph's Auditorium ",
         "address": "Sulthan Bathery-Devarshola-Gudalur Rd, Sultan Bathery",
         "mapUrl": "https://maps.app.goo.gl/K5NBDw4M1Cv8G5Cx8",
         "note": ""
@@ -49,7 +45,11 @@
       "volume": 0.7,
       "loop": true,
       "autoplayOnInteract": true
-    }
+    },
+    "groomFullName": "Vishnu Mohan",
+    "groomAddress": "Mohanam, Kuppadi P.O.,\nSulthan Bathery\nWith Rahul, Monisha, Amikha & Idhika",
+    "brideFullName": "Naimika Prasanth",
+    "brideAddress": "Narthanalayam, Nenmeni P.O.,\nSulthan Bathery\nWith Narthana"
   },
   "heroImage": {
     "file": "assets/hero.jpeg",
@@ -65,10 +65,10 @@
   },
   "gallery": [
     {
-      "file": "assets/gallery-03.jpeg",
+      "file": "assets/gallery-01.jpeg",
       "type": "image/jpeg",
-      "name": "WhatsApp Image 2026-12-21 at 11.49.36 PM.jpeg",
-      "size": 826184,
+      "name": "WhatsApp Image 2026-12-22 at 1.23.38 AM.jpeg",
+      "size": 783938,
       "caption": "",
       "order": 0
     },
@@ -81,7 +81,7 @@
       "order": 1
     },
     {
-      "file": "assets/gallery-04.jpeg",
+      "file": "assets/gallery-03.jpeg",
       "type": "image/jpeg",
       "name": "WhatsApp Image 2026-12-21 at 11.46.33 PM.jpeg",
       "size": 741631,
@@ -89,7 +89,7 @@
       "order": 2
     },
     {
-      "file": "assets/gallery-01.jpeg",
+      "file": "assets/gallery-04.jpeg",
       "type": "image/jpeg",
       "name": "WhatsApp Image 2026-12-21 at 11.51.12 PM.jpeg",
       "size": 211903,
